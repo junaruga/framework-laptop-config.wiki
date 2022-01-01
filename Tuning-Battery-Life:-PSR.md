@@ -1,4 +1,13 @@
-The enabled PSR causes a mouse lag.
+The enabled Panel Self-Refresh (PSR) feature causes a mouse lag.
+
+Check the module i915 exists as a kernel module.
+
+```
+$ lsmod | grep ^i915
+i915                 3031040  32
+```
+
+Check the PSR's current status. In my case, this is enabled. In my case, it was enabled.
 
 ```
 $ sudo cat /sys/kernel/debug/dri/0/i915_edp_psr_status
@@ -19,7 +28,7 @@ Frame:  PSR2 SU blocks:
 PSR2 selective fetch: disabled
 ```
 
-Add the line `options i915 enable_psr=0`.
+Add the line `options i915 enable_psr=0` into the newly created file `/etc/modprobe.d/i915.conf`
 
 ```
 $ cd /etc/modprobe.d
@@ -28,8 +37,19 @@ $ sudo vi i915.conf
 ```
 
 ```
-$ lsmod | grep ^i915
-i915                 3031040  32
+$ cat i915.conf
+# Power Self Refresh (PSR)
+#
+# The PSR, a power saving feature used by Intel iGPU is enabled by default at
+# least kernel >= 5.13.5. It causes a mouse lag & a bad battery life & periodic
+# stuttering.
+#
+# How to check the PSR setting.
+# cat /sys/kernel/debug/dri/0/i915_edp_psr_status
+#
+# https://community.frame.work/t/linux-battery-life-tuning/6665
+# https://community.frame.work/t/fedora-34-on-the-framework-laptop/2723/16
+options i915 enable_psr=0
 ```
 
 Update the current kernel's boot initramfs image. On Fedora, use `dracut` command. See [this document](https://www.eugenemdavis.com/updating-initramfs-image-debian-or-fedora.html) for detail.
