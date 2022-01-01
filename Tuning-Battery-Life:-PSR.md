@@ -1,4 +1,11 @@
-The enabled Panel Self-Refresh (PSR) feature causes a mouse lag.
+The enabled Panel Self-Refresh (PSR) feature causes a mouse lag. Disable it.
+
+My environment is Fedora Linux 35. The kernel version is like this. I might observed the lag on the new kernel.
+
+```
+$ uname -r
+5.15.10-200.fc35.x86_64
+```
 
 Check the module i915 exists as a kernel module.
 
