@@ -57,7 +57,9 @@ Edit `/etc/tlp.conf`. Add the line `PCIE_ASPM_ON_BAT=powersupersave` as below.
 
 ```
 $ cd /etc
+
 $ sudo cp -p tlp.conf tlp.conf.org
+
 $ sudo vi tlp.conf
 
 $ diff -u tlp.conf.org tlp.conf
@@ -75,6 +77,7 @@ $ diff -u tlp.conf.org tlp.conf
 
 ```
 $ sudo systemctl start tlp
+
 $ systemctl status tlp
 ● tlp.service - TLP system startup/shutdown
      Loaded: loaded (/usr/lib/systemd/system/tlp.service; enabled; vendor preset: enabled)
@@ -103,7 +106,24 @@ You can get a report from powertop.
 
 ```
 $ cd /path/to/work_dir
+
 $ sudo powertop --html=report.html
+modprobe cpufreq_stats failedLoaded 0 prior measurements
+RAPL device for cpu 0
+RAPL Using PowerCap Sysfs : Domain Mask d
+RAPL device for cpu 0
+RAPL Using PowerCap Sysfs : Domain Mask d
+Devfreq not enabled
+glob returned GLOB_ABORTED
+Preparing to take measurements
+Taking 1 measurement(s) for a duration of 20 second(s) each.
+PowerTOP outputting using base filename report.html
+To show power estimates do 356 measurement(s) connected to battery only
+```
+
+Check the report.
+
+```
 $ firefox report.html
 ```
 
