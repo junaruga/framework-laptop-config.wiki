@@ -23,6 +23,13 @@ $ systemctl list-unit-files | grep powertop
 powertop.service                                                                    disabled        disabled
 ```
 
+```
+$ sudo systemctl enable powertop
+
+$ systemctl -a | grep powertop
+  powertop.service                                                                                                                                                   loaded    inactive dead      PowerTOP autotuner
+```
+
 Install TLP. You can see [TLP's installation document on Fedora](https://linrunner.de/tlp/installation/fedora.html).
 
 ```
@@ -44,6 +51,60 @@ $ rpm -ql tlp | grep systemd
 
 $ systemctl list-unit-files | grep tlp
 tlp.service                                                                         enabled         enabled
+```
+
+Edit `/etc/tlp.conf`. Add the line `PCIE_ASPM_ON_BAT=powersupersave` as below.
+
+```
+$ cd /etc
+$ sudo cp -p tlp.conf tlp.conf.org
+$ sudo vi tlp.conf
+
+$ diff -u tlp.conf.org tlp.conf
+--- tlp.conf.org	2021-10-05 17:51:20.000000000 +0200
++++ tlp.conf	2021-12-31 21:53:38.867100574 +0100
+@@ -342,6 +342,7 @@
+
+ #PCIE_ASPM_ON_AC=default
+ #PCIE_ASPM_ON_BAT=default
++PCIE_ASPM_ON_BAT=powersupersave
+
+ # Runtime Power Management for PCIe bus devices: on=disable, auto=enable.
+ # Default: on (AC), auto (BAT)
+```
+
+```
+$ sudo systemctl start tlp
+$ systemctl status tlp
+● tlp.service - TLP system startup/shutdown
+     Loaded: loaded (/usr/lib/systemd/system/tlp.service; enabled; vendor preset: enabled)
+     Active: active (exited) since Fri 2021-12-31 21:56:04 CET; 4s ago
+       Docs: https://linrunner.de/tlp
+    Process: 17566 ExecStart=/usr/sbin/tlp init start (code=exited, status=0/SUCCESS)
+   Main PID: 17566 (code=exited, status=0/SUCCESS)
+        CPU: 145ms
+```
+
+Start PowerTop too.
+
+```
+$ sudo systemctl start powertop
+
+$ systemctl status powertop
+○ powertop.service - PowerTOP autotuner
+     Loaded: loaded (/usr/lib/systemd/system/powertop.service; enabled; vendor preset: disabled)
+     Active: inactive (dead) since Fri 2021-12-31 21:57:34 CET; 21s ago
+    Process: 17765 ExecStart=/usr/sbin/powertop --auto-tune (code=exited, status=0/SUCCESS)
+   Main PID: 17765 (code=exited, status=0/SUCCESS)
+        CPU: 176ms
+```
+
+You can get a report from powertop.
+
+```
+$ cd /path/to/work_dir
+$ sudo powertop --html=report.html
+$ firefox report.html
 ```
 
 ## References
