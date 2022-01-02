@@ -90,14 +90,29 @@ Start PowerTop too.
 
 ```
 $ sudo systemctl start powertop
+```
 
+The "Active" status is "inactive (dead)". According to the message "To show power estimates do 337 measurement(s) connected to battery only", do I need to wait more to get the enough info about the battery?
+
+```
 $ systemctl status powertop
 ○ powertop.service - PowerTOP autotuner
      Loaded: loaded (/usr/lib/systemd/system/powertop.service; enabled; vendor preset: disabled)
-     Active: inactive (dead) since Fri 2021-12-31 21:57:34 CET; 21s ago
-    Process: 17765 ExecStart=/usr/sbin/powertop --auto-tune (code=exited, status=0/SUCCESS)
-   Main PID: 17765 (code=exited, status=0/SUCCESS)
-        CPU: 176ms
+     Active: inactive (dead) since Sun 2022-01-02 15:05:30 CET; 8min ago
+    Process: 6680 ExecStart=/usr/sbin/powertop --auto-tune (code=exited, status=0/SUCCESS)
+   Main PID: 6680 (code=exited, status=0/SUCCESS)
+        CPU: 297ms
+
+Jan 02 15:05:29 fedora powertop[6680]: RAPL device for cpu 0
+Jan 02 15:05:29 fedora powertop[6680]: RAPL Using PowerCap Sysfs : Domain Mask d
+Jan 02 15:05:29 fedora powertop[6680]: RAPL device for cpu 0
+Jan 02 15:05:29 fedora powertop[6680]: RAPL Using PowerCap Sysfs : Domain Mask d
+Jan 02 15:05:29 fedora powertop[6680]: Devfreq not enabled
+Jan 02 15:05:29 fedora powertop[6680]: glob returned GLOB_ABORTED
+Jan 02 15:05:30 fedora powertop[6680]: Leaving PowerTOP
+Jan 02 15:05:30 fedora powertop[6680]: To show power estimates do 337 measurement(s) connected to battery only
+Jan 02 15:05:30 fedora systemd[1]: powertop.service: Deactivated successfully.
+Jan 02 15:05:30 fedora systemd[1]: Finished PowerTOP autotuner.
 ```
 
 ## Check the report
