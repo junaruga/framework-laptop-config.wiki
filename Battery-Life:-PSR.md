@@ -1,6 +1,11 @@
-The enabled Panel Self-Refresh (PSR) feature causes a mouse lag. Disable it.
+According to [a Framework community thread about tuning a battery life](https://community.frame.work/t/linux-battery-life-tuning/6665).
+The enabled Panel Self-Refresh (PSR) feature causes a mouse lag, and bad for a battery life on kernel version (`uname -r`) < 5.14. It was fixed on the kernel 5.14. So, if you have to use the kernels, you can disable to prevent this issue.
 
-My environment is Fedora Linux 35. The kernel version is like this. I might observed the lag on the new kernel.
+## Disabling PSR
+
+My environment is Fedora Linux 35. As the PSR issue was fixed, I didn't have to disable PSR. I did it by misunderstanding. But I would save the log here.
+
+The kernel version is like this.
 
 ```
 $ uname -r
@@ -45,17 +50,6 @@ $ sudo vi i915.conf
 
 ```
 $ cat i915.conf
-# Power Self Refresh (PSR)
-#
-# The PSR, a power saving feature used by Intel iGPU is enabled by default at
-# least kernel >= 5.13.5. It causes a mouse lag & a bad battery life & periodic
-# stuttering.
-#
-# How to check the PSR setting.
-# cat /sys/kernel/debug/dri/0/i915_edp_psr_status
-#
-# https://community.frame.work/t/linux-battery-life-tuning/6665
-# https://community.frame.work/t/fedora-34-on-the-framework-laptop/2723/16
 options i915 enable_psr=0
 ```
 
