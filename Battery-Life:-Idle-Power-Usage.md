@@ -117,6 +117,8 @@ Jan 02 15:05:30 fedora systemd[1]: Finished PowerTOP autotuner.
 
 ## Check the report
 
+### Interactive mode
+
 You can run the powertop with interactive mode like this. The interface is like `top` command.
 
 ```
@@ -135,14 +137,13 @@ Summary: 1322.2 wakeups/second,  0.0 GPU ops/seconds, 0.0 VFS ops/sec and 16.5% 
 ...
 ```
 
-
-You can get a report from powertop.
+### Text (CSV) report
 
 ```
 $ cd /path/to/work_dir
 
-$ sudo powertop --html=report.html
-modprobe cpufreq_stats failedLoaded 0 prior measurements
+$ sudo powertop --csv
+modprobe cpufreq_stats failedLoaded 228 prior measurements
 RAPL device for cpu 0
 RAPL Using PowerCap Sysfs : Domain Mask d
 RAPL device for cpu 0
@@ -150,15 +151,39 @@ RAPL Using PowerCap Sysfs : Domain Mask d
 Devfreq not enabled
 glob returned GLOB_ABORTED
 Preparing to take measurements
+To show power estimates do 129 measurement(s) connected to battery only
 Taking 1 measurement(s) for a duration of 20 second(s) each.
-PowerTOP outputting using base filename report.html
-To show power estimates do 356 measurement(s) connected to battery only
+PowerTOP outputting using base filename powertop.csv
+
+$ grep '^The battery reports a discharge rate of:' powertop.csv
+The battery reports a discharge rate of:  5.72  W;
+```
+
+### HTML report
+
+You can get a report from powertop.
+
+```
+$ cd /path/to/work_dir
+
+$ sudo powertop --html
+modprobe cpufreq_stats failedLoaded 229 prior measurements
+RAPL device for cpu 0
+RAPL Using PowerCap Sysfs : Domain Mask d
+RAPL device for cpu 0
+RAPL Using PowerCap Sysfs : Domain Mask d
+Devfreq not enabled
+glob returned GLOB_ABORTED
+Preparing to take measurements
+To show power estimates do 128 measurement(s) connected to battery only
+Taking 1 measurement(s) for a duration of 20 second(s) each.
+PowerTOP outputting using base filename powertop.html
 ```
 
 Check the report.
 
 ```
-$ firefox report.html
+$ firefox powertop.html
 ```
 
 ## References
