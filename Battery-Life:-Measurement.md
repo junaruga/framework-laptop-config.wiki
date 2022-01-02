@@ -48,6 +48,28 @@ I think the important numbers are "discharge rate" in teh OverView tab.
 
 * OverView tab: "a discharge rate of 8.60 W"
 
+To check the number without interactive mode to report someone, I think the following steps are convenient.
+
+```
+$ cd /path/to/work_dir
+
+$ sudo powertop --csv
+modprobe cpufreq_stats failedLoaded 228 prior measurements
+RAPL device for cpu 0
+RAPL Using PowerCap Sysfs : Domain Mask d
+RAPL device for cpu 0
+RAPL Using PowerCap Sysfs : Domain Mask d
+Devfreq not enabled
+glob returned GLOB_ABORTED
+Preparing to take measurements
+To show power estimates do 129 measurement(s) connected to battery only
+Taking 1 measurement(s) for a duration of 20 second(s) each.
+PowerTOP outputting using base filename powertop.csv
+
+$ grep '^The battery reports a discharge rate of:' powertop.csv
+The battery reports a discharge rate of:  5.72  W;
+```
+
 ## UPower
 
 UPower is a tool that you can measure the discharge rate. It's easy to report it to someone as it is not interractive command like `powertop`.
