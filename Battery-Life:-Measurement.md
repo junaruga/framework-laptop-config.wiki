@@ -34,3 +34,74 @@ Summary: 1402.7 wakeups/second,  0.0 GPU ops/seconds, 0.0 VFS ops/sec and 10.5% 
 I think the important numbers are "discharge rate" in teh OverView tab.
 
 * OverView tab: "a discharge rate of 8.60 W"
+
+## UPower
+
+UPower is a tool that you can measure the discharge rate. It's easy to report it to someone as it is not interractive command like `powertop`.
+
+The project URL: http://upower.freedesktop.org/
+
+If you don't have the `upower` command, just install like this on Fedora 35.
+
+```
+$ sudo dnf install upower
+
+$ rpm -q upower
+upower-0.99.13-1.fc35.x86_64
+```
+
+If you want to read the information, you can run like this.
+
+```
+$ rpm -qi upower
+```
+
+Here is a command to list up devices using a battery?
+
+```
+$ upower -e
+/org/freedesktop/UPower/devices/line_power_ACAD
+/org/freedesktop/UPower/devices/battery_BAT1
+/org/freedesktop/UPower/devices/DisplayDevice
+```
+
+Check a battery's info.
+
+```
+$ upower -i /org/freedesktop/UPower/devices/battery_BAT1
+  native-path:          BAT1
+  vendor:               NVT
+  model:                Framewo
+  serial:               00B5
+  power supply:         yes
+  updated:              Sun 02 Jan 2022 06:54:33 PM CET (55 seconds ago)
+  has history:          yes
+  has statistics:       yes
+  battery
+    present:             yes
+    rechargeable:        yes
+    state:               discharging
+    warning-level:       none
+    energy:              35.7126 Wh
+    energy-empty:        0 Wh
+    energy-full:         54.9934 Wh
+    energy-full-design:  55.0088 Wh
+    energy-rate:         6.776 W
+    voltage:             15.81 V
+    time to empty:       5.3 hours
+    percentage:          64%
+    capacity:            99.972%
+    technology:          lithium-ion
+    icon-name:          'battery-full-symbolic'
+  History (charge):
+    1641146073	64.000	discharging
+  History (rate):
+    1641146073	6.776	discharging
+```
+
+And here is a command to print the energy rate easily. The "energy-rate" may be same with discharge rate on `powertop`.
+
+```
+$ upower -i "$(upower -e | grep BAT)" | grep energy-rate
+    energy-rate:         6.699 W
+```
