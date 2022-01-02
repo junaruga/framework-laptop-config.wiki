@@ -19,7 +19,7 @@ The following results are checked on the following environment.
 * The project URL: https://github.com/fenrus75/powertop
 * The difficultly of the installation: **middle**
 
-For the installation and usage, you can see [this page](./Battery-Life:-Idle-Power-Usage). You need to run the `powertop` command by root or `sudo`. 
+For the installation and usage, you can see [this page](./Battery-Life:-Idle-Power-Usage) for detail. You need to run the `powertop` command by root or `sudo`. 
 
 ```
 $ sudo powertop
