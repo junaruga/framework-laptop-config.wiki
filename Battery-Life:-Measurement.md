@@ -2,6 +2,18 @@ Before tuning and improving a battery life, it's important to measure the batter
 
 This page is to introduce some tools to measure a battery life.
 
+## My environment
+
+The following results are checked on the following environment.
+
+* Model: Framework Laptop, Batch 1
+* BIOS version: 3.02
+* CPU: 11th Gen Intel i7-1165G7 (8) @ 4.700GHz
+* Fedora Linux 35
+* Kernel version (`uname -r`): 5.15.10-200.fc35.x86_64
+* Resolution: 2256x1504 (by `neofetch`)
+* Window Manager: sway
+
 ## PowerTop
 
 * The project URL: https://github.com/fenrus75/powertop
