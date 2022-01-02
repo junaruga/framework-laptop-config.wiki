@@ -1,8 +1,6 @@
-This note is checked on Fedora Linux 35.
+This note is to tune idle power usage by [PowerTOP](http://01.org/powertop/) and [TLP](http://linrunner.de/en/tlp/tlp.html). It is checked on Fedora Linux 35. I referred the Framework community's [this thread](https://community.frame.work/t/linux-battery-life-tuning/6665).
 
-I referred the Framework community's [this thread](https://community.frame.work/t/linux-battery-life-tuning/6665).
-
-## Tuning idle power usage by [PowerTOP](http://01.org/powertop/) and [TLP](http://linrunner.de/en/tlp/tlp.html)
+## Install
 
 Install PowerTop.
 
@@ -101,6 +99,27 @@ $ systemctl status powertop
    Main PID: 17765 (code=exited, status=0/SUCCESS)
         CPU: 176ms
 ```
+
+## Check the report
+
+You can run the powertop with interactive mode like this. The interface is like `top` command.
+
+```
+$ sudo powertop
+PowerTOP 2.14     Overview   Idle stats   Frequency stats   Device stats   Tunables   WakeUp
+
+The battery reports a discharge rate of 7.61 W
+The energy consumed was 152 J
+The estimated remaining time is 6 hours, 2 minutes
+
+Summary: 1322.2 wakeups/second,  0.0 GPU ops/seconds, 0.0 VFS ops/sec and 16.5% CPU use
+
+                Usage       Events/s    Category       Description
+              4.5 ms/s     355.6        Timer          tick_sched_timer
+              5.2 ms/s     191.7        Interrupt      [30] i2c_designware.
+...
+```
+
 
 You can get a report from powertop.
 
