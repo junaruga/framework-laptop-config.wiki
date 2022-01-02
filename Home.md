@@ -1,6 +1,6 @@
 Welcome to the framework-laptop-config wiki!
 
-This wiki manages some notes and tips on Framework Laptop.
+This wiki manages some notes and tips on Framework Laptop. The logs were executed on Fedora Linux.
 
 - Tuning Battery Life
     - [Idle Power Usage](./Battery-Life:-Idle-Power-Usage)
