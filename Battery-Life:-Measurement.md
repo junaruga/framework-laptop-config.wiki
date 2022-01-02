@@ -6,8 +6,8 @@ This page is to introduce some tools to measure a battery life.
 
 The following results are checked on the following environment.
 
-* Model: Framework Laptop, Batch 1
-* BIOS version: 3.02
+* Model: Framework Laptop, Batch 2
+* BIOS version: 3.02 (the BIOS shows "InsydeH20 Version: GWF30.03.02")
 * CPU: 11th Gen Intel i7-1165G7 (8) @ 4.700GHz
 * Fedora Linux 35
 * Kernel version (`uname -r`): 5.15.10-200.fc35.x86_64
