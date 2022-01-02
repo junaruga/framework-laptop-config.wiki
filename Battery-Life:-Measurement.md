@@ -4,9 +4,10 @@ This page is to introduce some tools to measure a battery life.
 
 ## PowerTop
 
-The project URL: https://github.com/fenrus75/powertop
+* The project URL: https://github.com/fenrus75/powertop
+* The difficultly of the installation: **middle**
 
-For the installation and usage, you can see [this page](./Battery-Life:-Idle-Power-Usage). You need to the `powertop` command by root or `sudo`. 
+For the installation and usage, you can see [this page](./Battery-Life:-Idle-Power-Usage). You need to run the `powertop` command by root or `sudo`. 
 
 ```
 $ sudo powertop
@@ -39,7 +40,8 @@ I think the important numbers are "discharge rate" in teh OverView tab.
 
 UPower is a tool that you can measure the discharge rate. It's easy to report it to someone as it is not interractive command like `powertop`.
 
-The project URL: http://upower.freedesktop.org/
+* The project URL: http://upower.freedesktop.org/
+* The difficultly of the installation: **easy**
 
 If you don't have the `upower` command, just install like this on Fedora 35.
 
