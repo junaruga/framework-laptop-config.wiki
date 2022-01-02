@@ -92,7 +92,7 @@ Start PowerTop too.
 $ sudo systemctl start powertop
 ```
 
-The "Active" status is "inactive (dead)". According to the message "To show power estimates do 337 measurement(s) connected to battery only", do I need to wait more to get the enough info about the battery?
+The "Active" status is "inactive (dead)". According to the message "To show power estimates do 337 measurement(s) connected to battery only" and [this page](https://discuss.getsol.us/d/4158-powertop-service-is-in-inactive-mode), do I need to wait more to get the enough info about the battery?
 
 ```
 $ systemctl status powertop
