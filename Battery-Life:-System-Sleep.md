@@ -31,7 +31,33 @@ $ uname -r
 >
 > The strings that may be present in this file are “s2idle”, “shallow” and “deep”. The “s2idle” string always represents suspend-to-idle and, by convention, “shallow” and “deep” represent standby and suspend-to-RAM, respectively.
 
+OK. The followings are actual meaning of values in `/sys/power/mem_sleep`. 
 
+* s2idle: suspend-to-idle
+* shallow: standby
+* deep: suspend-to-RAM
 
+By the way, here are the contents of other 2 files written in the document.
 
+```
+$ cat /sys/power/state
+freeze mem
 
+$ cat /sys/power/disk
+[disabled]
+```
+
+Checking the "ACPI" in the above `dmesg` again, 
+There is `acpi` command.
+
+```
+$ rpm -qf /bin/acpi
+acpi-1.7-17.fc35.x86_64
+```
+
+Here is the upstream project URL.
+
+```
+$ rpm -qi acpi | grep ^URL
+URL         : http://sourceforge.net/projects/acpiclient/
+```
