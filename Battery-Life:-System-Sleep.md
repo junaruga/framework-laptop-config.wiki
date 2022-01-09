@@ -23,7 +23,7 @@ $ uname -r
 5.15.10-200.fc35.x86_64
 ```
 
-[This page](https://www.kernel.org/doc/html/v5.15/admin-guide/pm/sleep-states.html#basic-sysfs-interfaces-for-system-suspend-and-hibernation) explains what `/sys/power/mem_sleep` is.
+[This Kernel version 5.15 System Sleep Status - sysfs interfaces page](https://www.kernel.org/doc/html/v5.15/admin-guide/pm/sleep-states.html#basic-sysfs-interfaces-for-system-suspend-and-hibernation) explains what `/sys/power/mem_sleep` is.
 
 > mem_sleep
 >
