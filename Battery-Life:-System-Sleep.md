@@ -101,6 +101,11 @@ power/pci.rst:state (ACPI S0) and in that case the system's core logic generates
 power/pci.rst:S1-S3, into the working state (ACPI S0), the phases are:
 ```
 
+Searching online kernel menu by "PCI Power Management", I found the following document.
+
+https://www.kernel.org/doc/html/v5.15/power/pci.html#acpi-device-power-management
+> ACPI defines four system sleep states, S1, S2, S3, and S4, and denotes the system working state as S0. In general, the target system sleep (or working) state determines the highest power (lowest number) state the device can be put into and the kernel is supposed to obtain this information by executing the device’s _SxD control method (where x is a number between 0 and 4 inclusive). If the device is required to wake up the system from the target sleep state, the lowest power (highest number) state it can be put into is also determined by the target state of the system. 
+
 
 
 
