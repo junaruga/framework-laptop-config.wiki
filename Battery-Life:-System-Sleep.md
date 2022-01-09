@@ -61,3 +61,48 @@ Here is the upstream project URL.
 $ rpm -qi acpi | grep ^URL
 URL         : http://sourceforge.net/projects/acpiclient/
 ```
+
+I was lookning for the explanation of S0, S1, S2, S3, S4, S5.
+
+https://www.linuxquestions.org/questions/linux-kernel-70/acpi-in-linux-643741/
+
+
+/usr/src/kernels/5.15.10-200.fc35.x86_64/Documentation/
+
+> I need information about ACPI in linux. How can we change the acpi states (S0,S1,S2,S3.S4,S5). I want more information about these states. Where can I find it.
+
+> See /usr/src/{linux,kernels}/$kernelversion/Documentation/(laptops/)?
+
+But I couldn't find documents I expected under `/usr/src/kernels/5.15.10-200.fc35.x86_64/Documentation/`. Then I noticed I need to install `kernel-doc` RPM package.
+
+```
+$ sudo dnf search kernel-doc
+...
+
+$ sudo dnf install kernel-doc
+
+$ rpm -ql kernel-doc
+```
+
+OK I found something.
+
+```
+$ /usr/share/doc/kernel-doc-5.15.12-200/Documentation
+
+$ grep -r 'ACPI S0'
+output/_sources/power/pci.rst.txt:(ACPI S0), they should be translated into interrupts so that the kernel can
+output/_sources/power/pci.rst.txt:state (ACPI S0) and in that case the system's core logic generates a System
+output/_sources/power/pci.rst.txt:S1-S3, into the working state (ACPI S0), the phases are:
+output/power/pci.html:(ACPI S0), they should be translated into interrupts so that the kernel can
+output/power/pci.html:state (ACPI S0) and in that case the system’s core logic generates a System
+output/power/pci.html:S1-S3, into the working state (ACPI S0), the phases are:</p>
+power/pci.rst:(ACPI S0), they should be translated into interrupts so that the kernel can
+power/pci.rst:state (ACPI S0) and in that case the system's core logic generates a System
+power/pci.rst:S1-S3, into the working state (ACPI S0), the phases are:
+```
+
+
+
+
+
+
