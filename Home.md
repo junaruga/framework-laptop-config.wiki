@@ -4,6 +4,6 @@ This wiki manages some notes and tips on Framework Laptop. The logs were execute
 
 - Tuning Battery Life
     - [How to measure a battery life](./Battery-Life:-Measurement)
-    - [Understanding system sleep](./Battery-Life:-Sleep)
+    - [Understanding system sleep](./Battery-Life:-System-Sleep)
     - [Idle Power Usage](./Battery-Life:-Idle-Power-Usage)
     - [PSR: Panel Self-Refresh](./Battery-Life:-PSR): if the kernel version is < 5.14.
