@@ -87,7 +87,7 @@ $ rpm -ql kernel-doc
 OK I found something.
 
 ```
-$ /usr/share/doc/kernel-doc-5.15.12-200/Documentation
+$ cd /usr/share/doc/kernel-doc-5.15.12-200/Documentation
 
 $ grep -r 'ACPI S0'
 output/_sources/power/pci.rst.txt:(ACPI S0), they should be translated into interrupts so that the kernel can
