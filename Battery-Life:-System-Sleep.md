@@ -111,6 +111,8 @@ The sleep status S4 can see in the hibernation.
 https://www.kernel.org/doc/html/v5.15/power/pci.html#system-hibernation
 > After saving the image, devices need to be powered down before the system can enter the target sleep state (ACPI S4 for ACPI-based systems).
 
+https://www.kernel.org/doc/html/v5.15/admin-guide/pm/sleep-states.html#hibernation
+> Once the snapshot image has been written out, the system may either enter a special low-power state (like ACPI S4), or it may simply power down itself.
 
 
 
