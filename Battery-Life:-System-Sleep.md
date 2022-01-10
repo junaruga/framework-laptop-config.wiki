@@ -34,8 +34,8 @@ $ uname -r
 OK. The followings are actual meaning of values in `/sys/power/mem_sleep`. 
 
 * s2idle: suspend-to-idle
-* shallow: standby
-* deep: suspend-to-RAM
+* shallow: standby = mapped to the S1 system state defined by ACPI according to [Standby document](https://www.kernel.org/doc/html/v5.15/admin-guide/pm/sleep-states.html#standby).
+* deep: suspend-to-RAM = mapped to the S3 system state defined by ACPI according to [Suspend to RAM document](https://www.kernel.org/doc/html/v5.15/admin-guide/pm/sleep-states.html#suspend-to-ram).
 
 By the way, here are the contents of other 2 files written in the document.
 
