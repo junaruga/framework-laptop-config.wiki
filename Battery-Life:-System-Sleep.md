@@ -1,6 +1,6 @@
 On Framework Laptop, Fedora 35.
 
-First chedck supported sleep statuses. I could see S0, S3, S4, S5 are supported.
+First check supported sleep statuses. I could see S0, S3, S4, S5 are supported.
 
 ```
 $ dmesg | grep S0
