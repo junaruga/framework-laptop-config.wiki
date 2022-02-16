@@ -183,6 +183,8 @@ title="Fedora Linux (0-rescue-80e9c3d2b9dc4e93a3ab129c79655481) 35 (Workstation 
 id="80e9c3d2b9dc4e93a3ab129c79655481-0-rescue"
 ```
 
+Reboot OS.
+
 ```
 $ sudo reboot
 ```
