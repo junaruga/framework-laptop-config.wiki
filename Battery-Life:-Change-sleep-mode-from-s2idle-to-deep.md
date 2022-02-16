@@ -4,12 +4,13 @@ This page is how to change the default sleep s2idle to deep.
 
 ## My environment
 
-Fedora Linux 35.
+* Fedora Linux 35.
+* Kernel version: 5.15.18-200.fc35.x86_64
 
-```
-$ uname -r
-5.15.18-200.fc35.x86_64
-```
+  ```
+  $ uname -r
+  5.15.18-200.fc35.x86_64
+  ```
 
 ## Change temporarily
 
@@ -52,6 +53,8 @@ $ cat /sys/power/mem_sleep
 ```
 
 ## Change permanently
+
+### Change the setting
 
 According to Fedora GRUB2 wiki page [3], it is better to run the command `grubby` rather than modifying the grub2 config file directly.
 
@@ -129,9 +132,20 @@ title="Fedora Linux (0-rescue-80e9c3d2b9dc4e93a3ab129c79655481) 35 (Workstation 
 id="80e9c3d2b9dc4e93a3ab129c79655481-0-rescue"
 ```
 
+Reboot OS.
+
 ```
 $ sudo reboot
 ```
+
+You see the sleep mode is deep.
+
+```
+$ cat /sys/power/mem_sleep
+s2idle [deep]
+```
+
+### Change back the setting
 
 If you want to remove the argument `mem_sleep_default=deep` you added, the command is like this.
 
@@ -167,6 +181,10 @@ root="UUID=be430ab5-ebda-4f4f-a01e-427d18fb12f1"
 initrd="/boot/initramfs-0-rescue-80e9c3d2b9dc4e93a3ab129c79655481.img"
 title="Fedora Linux (0-rescue-80e9c3d2b9dc4e93a3ab129c79655481) 35 (Workstation Edition)"
 id="80e9c3d2b9dc4e93a3ab129c79655481-0-rescue"
+```
+
+```
+$ sudo reboot
 ```
 
 ## References
