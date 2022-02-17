@@ -29,7 +29,14 @@ Run the following command to change to the deep sleep. Note this sys file is unl
 # echo deep > /sys/power/mem_sleep
 ```
 
-Note that the `sudo` doesn't work.
+or
+
+```
+$ echo deep | sudo tee /sys/power/mem_sleep
+deep
+```
+
+Note that the following command with `sudo` doesn't work, because the shell redirection `> file` is executed on user shell not on `sudo`.
 
 ```
 $ sudo echo deep > /sys/power/mem_sleep
