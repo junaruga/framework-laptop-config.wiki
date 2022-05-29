@@ -98,7 +98,13 @@ Reboot OS.
 $ sudo reboot
 ```
 
+## Note
+
+According to this thread's 1st comment, this setting is useful for s2idle not deep. As I am using sleep mode: deep, maybe this setting doesn't affect.
+
+> Set nvme.noacpi=1 in your grub kernel parameters, which results in s2idle suspend battery life that is similar to “deep” on recent kernels without taking the resume time tradeoff. See [here 94](https://linuxhint.com/change-grub-options/) for instructions on changing kernel parameters.
+
 ## References
 
 * [1] https://news.ycombinator.com/item?id=31442480
-
+* [2] https://community.frame.work/t/linux-battery-life-tuning/6665
