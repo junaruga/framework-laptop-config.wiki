@@ -58,6 +58,46 @@ id="80e9c3d2b9dc4e93a3ab129c79655481-0-rescue"
 $ sudo grubby --update-kernel=ALL --args="nvme.noacpi=1"
 ```
 
+You see the kernel parameter `nvme.noacpi=1` is added.
+
+```
+$ sudo grubby --info=ALL
+index=0
+kernel="/boot/vmlinuz-5.17.11-300.fc36.x86_64"
+args="ro rootflags=subvol=root rd.luks.uuid=luks-09538e5a-f802-40a6-bc22-328604dc2312 rhgb quiet mem_sleep_default=deep vconsole.font=LatGrkCyr-12x22 nvme.noacpi=1"
+root="UUID=be430ab5-ebda-4f4f-a01e-427d18fb12f1"
+initrd="/boot/initramfs-5.17.11-300.fc36.x86_64.img"
+title="Fedora Linux (5.17.11-300.fc36.x86_64) 36 (Workstation Edition)"
+id="80e9c3d2b9dc4e93a3ab129c79655481-5.17.11-300.fc36.x86_64"
+index=1
+kernel="/boot/vmlinuz-5.17.11-200.fc35.x86_64"
+args="ro rootflags=subvol=root rd.luks.uuid=luks-09538e5a-f802-40a6-bc22-328604dc2312 rhgb quiet mem_sleep_default=deep vconsole.font=LatGrkCyr-12x22 nvme.noacpi=1"
+root="UUID=be430ab5-ebda-4f4f-a01e-427d18fb12f1"
+initrd="/boot/initramfs-5.17.11-200.fc35.x86_64.img"
+title="Fedora Linux (5.17.11-200.fc35.x86_64) 35 (Workstation Edition)"
+id="80e9c3d2b9dc4e93a3ab129c79655481-5.17.11-200.fc35.x86_64"
+index=2
+kernel="/boot/vmlinuz-5.16.16-200.fc35.x86_64"
+args="ro rootflags=subvol=root rd.luks.uuid=luks-09538e5a-f802-40a6-bc22-328604dc2312 rhgb quiet mem_sleep_default=deep vconsole.font=LatGrkCyr-12x22 nvme.noacpi=1"
+root="UUID=be430ab5-ebda-4f4f-a01e-427d18fb12f1"
+initrd="/boot/initramfs-5.16.16-200.fc35.x86_64.img"
+title="Fedora Linux (5.16.16-200.fc35.x86_64) 35 (Workstation Edition)"
+id="80e9c3d2b9dc4e93a3ab129c79655481-5.16.16-200.fc35.x86_64"
+index=3
+kernel="/boot/vmlinuz-0-rescue-80e9c3d2b9dc4e93a3ab129c79655481"
+args="ro rootflags=subvol=root rd.luks.uuid=luks-09538e5a-f802-40a6-bc22-328604dc2312 rhgb quiet mem_sleep_default=deep vconsole.font=LatGrkCyr-12x22 nvme.noacpi=1"
+root="UUID=be430ab5-ebda-4f4f-a01e-427d18fb12f1"
+initrd="/boot/initramfs-0-rescue-80e9c3d2b9dc4e93a3ab129c79655481.img"
+title="Fedora Linux (0-rescue-80e9c3d2b9dc4e93a3ab129c79655481) 35 (Workstation Edition)"
+id="80e9c3d2b9dc4e93a3ab129c79655481-0-rescue"
+```
+
+Reboot OS.
+
+```
+$ sudo reboot
+```
+
 ## References
 
 * [1] https://news.ycombinator.com/item?id=31442480
