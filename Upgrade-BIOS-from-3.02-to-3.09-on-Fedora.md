@@ -18,7 +18,7 @@ This note is to upgrade Framework Laptop BIOS from version 3.02 to 3.09 by LVFS.
   $ rpm -qf /bin/fwupdmgr
   fwupd-1.8.1-1.fc36.x86_64
   ```
-* LUKS encryption - Yes? The setting below shows I am using LUKS?
+* LUKS encryption - Yes? The setting below shows I am using LUKS? Masking the actual name as `luks-XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX`.
   https://docs.fedoraproject.org/en-US/quick-docs/encrypting-drives-using-LUKS/
   ```
   $ cat /etc/default/grub | grep luks
