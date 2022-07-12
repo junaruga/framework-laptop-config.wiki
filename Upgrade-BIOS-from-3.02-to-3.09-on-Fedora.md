@@ -41,6 +41,7 @@ Guide on the community forum: [BIOS 3.09 Beta release](https://community.frame.w
 
 ## Upgrade all the RPM packages to the latest ones
 
+Upgraded all the RPM packages to the latest ones before upgrading BIOS. Just in case.
 
 ```
 $ sudo dnf upgrade --refresh
