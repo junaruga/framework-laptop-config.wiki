@@ -39,7 +39,7 @@ This note is to upgrade Framework Laptop BIOS from version 3.02 to 3.09 by LVFS.
   Command successful.
   ```
 
-## Upgrade Fedora to the latest
+## Upgrade all the RPM packages to the latest ones
 
 
 ```
