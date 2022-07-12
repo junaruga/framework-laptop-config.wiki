@@ -1,8 +1,8 @@
 # Upgrade BIOS from 3.02 to 3.09 on Fedora
 
-Guide: https://community.frame.work/t/bios-3-09-beta-release/20085/81
-
 This note is to upgrade Framework Laptop BIOS from version 3.02 to 3.09 by LVFS.
+
+Guide on the community forum: [BIOS 3.09 Beta release](https://community.frame.work/t/bios-3-09-beta-release/20085)
 
 ## My environment
 
