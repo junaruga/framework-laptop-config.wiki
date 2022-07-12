@@ -7,6 +7,10 @@ Guide on the community forum: [BIOS 3.09 Beta release](https://community.frame.w
 ## My environment
 
 * Fedora 36
+  ```
+  $ cat /etc/fedora-release 
+  Fedora release 36 (Thirty Six)
+  ```
 * Kernel: 5.18.10-200.fc36.x86_64
   ```
   $ uname -r
@@ -18,7 +22,7 @@ Guide on the community forum: [BIOS 3.09 Beta release](https://community.frame.w
   $ rpm -qf /bin/fwupdmgr
   fwupd-1.8.1-1.fc36.x86_64
   ```
-* LUKS encryption - Yes? The setting below shows I am using LUKS? Masking the actual name as `luks-XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX`.
+* LUKS encryption - Yes. Maybe. Possibly the setting below shows I am using LUKS encryption. Masking the actual name as `luks-XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX`.
   https://docs.fedoraproject.org/en-US/quick-docs/encrypting-drives-using-LUKS/
   ```
   $ cat /etc/default/grub | grep luks
