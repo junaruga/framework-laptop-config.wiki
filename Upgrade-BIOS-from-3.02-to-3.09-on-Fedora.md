@@ -239,7 +239,7 @@ My Left-Ctrl, Fn key swap was reset.
 
 ## Downgrade BIOS by LVFS
 
-If you want to downgrade BIOS version,
+If you want to downgrade the BIOS version. I haven't tried this command.
 
 ```
 $ sudo fwupdmgr downgrade
