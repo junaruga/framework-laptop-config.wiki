@@ -64,7 +64,7 @@ $ diff uefi_capsule.conf.org uefi_capsule.conf
 ```
 
 ```
-# sudo fwupdmgr enable-remote lvfs-testing
+$ sudo fwupdmgr enable-remote lvfs-testing
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║ Enable new remote?                                                           ║
 ╠══════════════════════════════════════════════════════════════════════════════╣
@@ -93,6 +93,7 @@ Downloading…             [***************************************]
 Downloading…             [***************************************]
 
 Successfully enabled and refreshed remote
+
 $ echo $?
 0
 ```
