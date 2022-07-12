@@ -220,7 +220,11 @@ Successfully installed firmware
 An update requires a reboot to complete. Restart now? [y|N]: y
 ```
 
-OS is restarted. Then the process took 4:57 (around 5 minutes) until the login console is printed.
+OS is shut down and rebooted. Then the process took 4:57 minutes (around 5 minutes) until the login console was printed.
+
+![Upgrading BIOS from 3.02 to 3.09 - 1](https://raw.githubusercontent.com/junaruga/framework-laptop-config/main/image/wiki/framework-laptop-upgrade-bios-3.09-1.jpg)
+
+![Upgrading BIOS from 3.02 to 3.09 - 2](https://raw.githubusercontent.com/junaruga/framework-laptop-config/main/image/wiki/framework-laptop-upgrade-bios-3.09-2.jpg)
 
 ```
 $ sudo dmidecode -s bios-version
