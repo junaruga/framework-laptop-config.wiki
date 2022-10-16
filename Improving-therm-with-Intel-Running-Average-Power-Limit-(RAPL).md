@@ -18,7 +18,7 @@ $ git clone https://github.com/powercap/powercap.git
 
 $ cd powercap
 
-$ g log --pretty=oneline --abbrev-commit | head -1
+$ git log --pretty=oneline --abbrev-commit | head -1
 1af0270 cmake: bump version to 0.6.1
 
 $ mkdir build
