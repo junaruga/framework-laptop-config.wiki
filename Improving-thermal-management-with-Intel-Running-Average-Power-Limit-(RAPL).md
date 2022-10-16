@@ -1,4 +1,6 @@
-This page is about setting up to improve the therm of the CPU with Intel Running Average Power Limit (RAPL). I followed the instructions on the Framework community page[1].
+This page is about setting up to improve the therm of the CPU with Intel Running Average Power Limit (RAPL). The benefit is to suppress the sound of the loud fan.
+
+I followed the instructions on the Framework community page[1].
 
 ## My environment
 
@@ -142,6 +144,85 @@ $ diff -u powercap_info_orig.txt powercap_info_new.txt
        max_power_uw: 0
      Zone 0:0
 ```
+
+## Register the `powercap-set` commands as systemd services
+
+/etc/systemd/system/intel-rapl-balanced.service
+```
+[Unit]
+Description=Set Intel RAPL power limits (balanced)
+Conflicts=intel-rapl-powersave.service thermald.service
+
+[Service]
+ExecStart=/bin/sh -c "powercap-set intel-rapl -z 0 -c 0 -l 14000000 -s 10000000 && powercap-set intel-rapl -z 0 -c 2 -l 36000000"
+ExecStop=/bin/sh -c "powercap-set intel-rapl -z 0 -c 0 -l 200000000 && powercap-set intel-rapl -z 0 -c 2 -l 121000000"
+RemainAfterExit=yes
+
+[Install]
+WantedBy=sysinit.target
+```
+
+
+/etc/systemd/system/intel-rapl-powersave.service
+```
+[Unit]
+Description=Set Intel RAPL power limits (powersave)
+Conflicts=intel-rapl-balanced.service thermald.service
+
+[Service]
+ExecStart=/bin/sh -c "powercap-set intel-rapl -z 0 -c 0 -l 10000000 -s 10000000 && powercap-set intel-rapl -z 0 -c 2 -l 20000000"
+ExecStop=/bin/sh -c "powercap-set intel-rapl -z 0 -c 0 -l 200000000 && powercap-set intel-rapl -z 0 -c 2 -l 121000000"
+RemainAfterExit=yes
+
+[Install]
+WantedBy=sysinit.target
+```
+
+```
+$ sudo systemctl daemon-reload
+$ sudo systemctl enable intel-rapl-balanced
+$ sudo systemctl start intel-rapl-balanced
+$ sudo systemctl disable thermal
+```
+
+## Register the systemd services to the acpid events
+
+The acpid is a daemon that dispatches ACPI events to user-space programs. The ACPI is is the acronym for Advanced Configuration and Power Interface.
+
+```
+$ sudo dnf install acpid
+
+$ rpm -q acpid
+acpid-2.0.33-2.fc36.x86_64
+```
+
+I enabled the intel-rapl-powersave service, as it will be used.
+
+```
+$ sudo systemctl enable intel-rapl-powersave
+
+$ systemctl list-unit-files | grep intel-rapl-powersave
+intel-rapl-powersave.service                                                        enabled         disabled
+```
+
+
+/etc/acpi/events/ac-power-on
+```
+event=ac_adapter ACPI0003:00 00000080 00000001
+action=systemctl start intel-rapl-balanced
+```
+
+/etc/acpi/events/ac-power-off
+```
+event=ac_adapter ACPI0003:00 00000080 00000000
+action=systemctl start intel-rapl-powersave
+```
+
+```
+$ sudo systemctl restart acpid
+```
+
+That's all.
 
 ## References
 
