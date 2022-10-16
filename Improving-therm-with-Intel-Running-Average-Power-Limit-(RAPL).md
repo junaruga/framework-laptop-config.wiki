@@ -47,7 +47,7 @@ $ cd /usr/local
 $ sudo ln -s powercap-0.6.1-1af0270 powercap
 ```
 
-Set the library path, and activate it.
+Set the library path, and activate it. See the [3] for details.
 
 ```
 $ sudo vi /etc/ld.so.conf.d/powercap.conf
