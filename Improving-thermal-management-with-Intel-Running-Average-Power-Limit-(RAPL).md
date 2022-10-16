@@ -83,6 +83,66 @@ PATH="${PATH}:/usr/local/powercap/bin"
 export PATH
 ```
 
+## Test the `powercap` commands.
+
+
+You can see the status by the `powercap-info` command.
+
+```
+$ powercap-info > powercap_info_orig.txt
+```
+
+Stop the `thermald` service.
+
+```
+$ systemctl list-unit-files | grep thermald
+dbus-org.freedesktop.thermald.service                                               alias           -
+thermald.service                                                                    enabled         enabled
+
+$ sudo systemctl stop thermald
+
+$ sudo systemctl status thermald
+```
+
+Run the `powercap-set` commands.
+
+```
+$ sudo powercap-set intel-rapl --zone=0 --constraint=0 -l 14000000 -s 10000000
+$ sudo powercap-set intel-rapl --zone=0 --constraint=2 -l 36000000
+```
+
+```
+$ powercap-info > powercap_info_new.txt
+```
+
+Here is the difference.
+
+```
+$ diff -u powercap_info_orig.txt powercap_info_new.txt
+--- powercap_info_orig.txt	2022-10-16 20:54:33.853487459 +0200
++++ powercap_info_new.txt	2022-10-16 21:03:01.636962970 +0200
+@@ -22,8 +22,8 @@
+     max_energy_range_uj: 262143328850
+     Constraint 0
+       name: long_term
+-      power_limit_uw: 200000000
+-      time_window_us: 31981568
++      power_limit_uw: 14000000
++      time_window_us: 9994240
+       max_power_uw: 28000000
+     Constraint 1
+       name: short_term
+@@ -32,7 +32,7 @@
+       max_power_uw: 0
+     Constraint 2
+       name: peak_power
+-      power_limit_uw: 121000000
++      power_limit_uw: 36000000
+       time_window_us: 0
+       max_power_uw: 0
+     Zone 0:0
+```
+
 ## References
 
 * [1] https://community.frame.work/t/thermal-management-on-linux-with-rapl-limits/17416
