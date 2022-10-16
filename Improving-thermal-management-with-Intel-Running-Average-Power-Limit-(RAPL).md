@@ -13,7 +13,7 @@ I followed the instructions on the Framework community page[1].
 
 ## Install the powercap
 
-Install the powercap first. As it seems that there is no RPM package for powercap, install it by building the source. I built on the latest master branch commit `1af02708c0561a622291615e5ee2f3f06a697413`, reading the `README.md`.
+Install the powercap[2] first. As it seems that there is no RPM package for powercap, install it by building the source. I built on the latest master branch commit `1af02708c0561a622291615e5ee2f3f06a697413`, reading the `README.md`.
 
 ```
 $ git clone https://github.com/powercap/powercap.git
