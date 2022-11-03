@@ -73,6 +73,12 @@ $ diff -u tlp.conf.org tlp.conf
  # Default: on (AC), auto (BAT)
 ```
 
+Note perhaps I should set the setting below to [disable USB auto suspend](https://linrunner.de/tlp/settings/usb.html).
+
+```
+USB_AUTOSUSPEND=0
+```
+
 ```
 $ sudo systemctl start tlp
 
