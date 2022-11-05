@@ -92,6 +92,17 @@ $ systemctl status tlp
         CPU: 145ms
 ```
 
+Note I needed to executed the commands below too, as the `journalctl -f` complained. The tlp conflicts with the power-profiles-daemon. See the first comment on the [thread](https://community.frame.work/t/linux-battery-life-tuning/6665).
+
+```
+$ sudo systemctl mask power-profiles-daemon.service
+Created symlink /etc/systemd/system/power-profiles-daemon.service → /dev/null.
+
+$ sudo systemctl mask systemd-rfkill.service
+Created symlink /etc/systemd/system/systemd-rfkill.service → /dev/null.
+```
+
+
 Start PowerTop too.
 
 ```
