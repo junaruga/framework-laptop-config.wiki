@@ -1,6 +1,6 @@
 Customizing the keyboard layout by changing key bindings is very fun. You can pursue your best comfortable and effective keyboard layout through the activity.
 
-In my experience, you can experience it by using [QMK](https://docs.qmk.fm/) and QMK-supported keyboards such as [ZSA's keyboards](https://people.zsa.io/), or the DIY keyboard. While Framework Laptop 16 supporting QMK is planned to ship, there is no public announcement to support QMK for Framework Laptop 13.
+In my experience, you can experience it by using [QMK](https://docs.qmk.fm/) and QMK-supported keyboards such as [ZSA's keyboards](https://www.zsa.io/voyager/), or the DIY keyboard. While Framework Laptop 16 supporting QMK is planned to ship, there is no public announcement to support QMK for Framework Laptop 13.
 
 On this page, I want to tell you customizing the keyboard layout at the software level on Framework Laptop 13 is still very fun, and makes you happy.
 
