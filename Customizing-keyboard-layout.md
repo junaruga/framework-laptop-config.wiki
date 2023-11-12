@@ -8,7 +8,12 @@ The content is with [Sway window manager](https://github.com/swaywm/sway) as a b
 
 ## Sway
 
-As you may know, [Sway](https://github.com/swaywm/sway) is a Wayland-based tiling window manager.
+As you may know, [Sway](https://github.com/swaywm/sway) is a Wayland-based tiling window manager. Here I will explain how to customize the keyboard layout by the input configuration, and sway's mode (keyboard layer) in your sway config file.
+
+* sway config (common): [~/.config/sway/config](https://github.com/junaruga/framework-laptop-config/blob/6376b1c3e58b5478b68c371d21c2b882302e3332/home/.config/sway/config)
+* sway config (Framework Laptop 13 specific): [~/.config/sway/confid.d/00-framwork](https://github.com/junaruga/framework-laptop-config/blob/6376b1c3e58b5478b68c371d21c2b882302e3332/home/.config/sway/config.d/00-framework)
+
+### Customizing keyboard layout
 
 Here is [the part of keyboard customizing](https://github.com/junaruga/framework-laptop-config/blob/1d81f38b80bd1f019478494098ee01b6be8f56bf/home/.config/sway/config#L77-L83) in Sway config file. I customize the keyboard layout only by `xkb_options "custom:basic"` because of the easiness and visibility. The xkb custom config file is [here](https://github.com/junaruga/framework-laptop-config/blob/1d81f38b80bd1f019478494098ee01b6be8f56bf/home/.config/xkb/symbols/custom#L1-L18).
 
@@ -24,6 +29,15 @@ You may just set up the `altwin:swap_lalt_lwin` to swap the left windows (super)
 ```
 xkb_options "altwin:swap_lalt_lwin,custom:basic"
 ```
+
+### Customizing key bindings with modes (layers)
+
+Sway has a keyboard layout called "mode". My config file has "default", "resize", "symbol", and "media" modes. I am not setting the mode for function keys such as F1, F2, etc, because I am not using the keys in my use case.
+
+* default: The default keyboard layer.
+* resize: The layer to resize window size.
+* symbol: The layer to type symbol and number keys.
+* media: The layer to type media keys.
 
 ## Mouseless
 
