@@ -55,7 +55,7 @@ xkb_options "altwin:swap_lalt_lwin,custom:basic"
 
 ### Customizing key bindings with modes (layers)
 
-Sway has a keyboard layout called "mode". My config file has "default", "resize", "symbol", and "media" modes. I am not setting the mode for function keys such as F1, F2, etc, because I am not using the keys in my use case.
+Sway has a keyboard layout layer called "mode". My config file has "default", "resize", "symbol", and "media" modes. I am not setting the mode for function keys such as F1, F2, etc, because I am not using the keys in my use case.
 
 * default: The default keyboard layer.
 * resize: The layer to resize window size.
