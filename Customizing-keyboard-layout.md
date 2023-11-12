@@ -18,7 +18,7 @@ The idea is
 1. As a basic use case, use full keys comfortably on Framework Laptop 13. You can imagine it just by configuring the Sway input configuration.
 2. As an advanced use case, try to use only the following **33 keys**.
 
-When thinking about how to minimize moving fingers for the best accessibility, comfortability, and effectiveness, I am trying to use only the following 33 keys on the keyboard on my Framework Laptop 13. There are 34 keys layout such as [Ferris Sweep](https://github.com/qmk/qmk_firmware/tree/master/keyboards/ferris/sweep), 32, 30 keys layout such as [this](https://github.com/AlaaSaadAbdo/battoota#split), 18 keys layout such as [Nine Keyboard](https://github.com/bsag/nine-nano). So, only using 33 keys is realistic.
+When thinking about how to minimize moving fingers for the best accessibility, comfortability, and effectiveness, I am trying to use only the following 33 keys on the keyboard on my Framework Laptop 13. There are 34 keys layout such as [Ferris Sweep](https://github.com/davidphilipbarr/Sweep), 32, 30 keys layout such as [this](https://github.com/AlaaSaadAbdo/battoota#split), 18 keys layout such as [Nine Keyboard](https://github.com/bsag/nine-nano). So, only using 33 keys is realistic.
 
 ```
 q w e r t     y u i o p
