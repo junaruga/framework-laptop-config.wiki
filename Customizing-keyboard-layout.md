@@ -150,4 +150,10 @@ The `tap-hold-next-release space ; toggle-layer control ; 0` will type backspace
 
 ## Conclusion
 
+The customizing keyboard layout is still very fun at the software level.
+My favorite key bindings are
+
+* Use the left alt key as the left super (windows) key by Sway input configuration.
+* Use the space key as a modifier key by Mouseless.
+
 So, that's all. I hope you enjoy it.
