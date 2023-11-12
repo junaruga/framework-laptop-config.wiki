@@ -1,10 +1,31 @@
-Customizing the keyboard layout by changing key bindings is very fun. You can pursue your best comfortable and effective keyboard layout through the activity.
+Customizing the keyboard layout by changing key bindings is very fun. I hope this document helps you to start your journey of pursuing your most comfortable and effective keyboard layout through the activity.
 
-In my experience, you can experience it by using [QMK](https://docs.qmk.fm/) and QMK-supported keyboards such as [ZSA's keyboards](https://www.zsa.io/voyager/), or the DIY keyboard. While Framework Laptop 16 supporting QMK is planned to ship, there is no public announcement to support QMK for Framework Laptop 13.
+## My story
 
-On this page, I want to tell you customizing the keyboard layout at the software level on Framework Laptop 13 is still very fun, and makes you happy.
+I enjoyed the keyboard layout customizing by [ZSA's Moonlander](https://www.zsa.io/moonlander). Moonlander and ZSA's keyboards provide keyboard layout customization by [QMK](https://docs.qmk.fm/) at the firmware level.
+Initially, I was using the full keys on Moonlander. Then I started to reduce the unused keys. 
+And here is [my 34 keys keyboard layout on Moonlander](https://configure.zsa.io/moonlander/layouts/qYJo5/latest/0).
+
+Framework Laptop 16 supporting QMK has not been shipped yet, and Framework Laptop 13 doesn't support QMK. However, I also enjoyed the keyboard layout customization at the software level, affected by my experience in Moonlander.
+
+Customizing the keyboard layout at the software level on Framework Laptop 13 is still very fun, and makes me happy. So, on this page, I want to tell you how to do it. I want you to experience it.
 
 The content is with [Sway window manager](https://github.com/swaywm/sway) as a basic customizing and [Mouseless](https://github.com/jbensmann/mouseless) as an advanced customizing, because I am using these applications. However, you can apply the idea to other applications.
+
+## My idea for the keyboard layout on Framework Laptop 13
+
+The idea is
+1. As a basic use case, use full keys comfortably on Framework Laptop 13. You can imagine it just by configuring the Sway input configuration.
+2. As an advanced use case, try to use only the following 34 keys.
+
+When thinking about how to minimize moving fingers for the best accessibility, comfortability, and effectiveness, I am trying to use only the following 33 keys on the keyboard on my Framework Laptop 13. There are 34 keys keyboards such as [Ferris Sweep](https://github.com/qmk/qmk_firmware/tree/master/keyboards/ferris/sweep). So, it is realistic.
+
+```
+q w e r t     y u i o p
+a s d f g     h j k l ;
+z x c v b     n m , . /
+    lalt space ralt
+```
 
 ## Sway
 
@@ -41,15 +62,16 @@ Sway has a keyboard layout called "mode". My config file has "default", "resize"
 
 ## Mouseless
 
-[Mouseless](https://github.com/jbensmann/mouseless) emulates the mouse or touchpad experience by the keyboard. It also has a feature to customize the keyboard layout with keyboard layers and key bindings.
+[Mouseless](https://github.com/jbensmann/mouseless) emulates the mouse or touchpad experience by the keyboard. It also has a feature to customize the keyboard layout with keyboard layers and key bindings. In my experience, the mouse emulation is smooth like QMK's mouse emulation.
 
-In my experience, the mouse emulation is smooth like QMK's mouse emulation.
+* [~/.config/mouseless/example.yaml](https://github.com/junaruga/framework-laptop-config/blob/6376b1c3e58b5478b68c371d21c2b882302e3332/home/.config/mouseless/example.yaml): An example config file that may be good for you to try at first.
+* [~/.config/mouseless/config.yaml](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/mouseless/config.yaml): The config file which I am using.
 
 ### How to install
 
 You can build and run by user privileges.
 
-You may install Go programming language. In Fedora, you can check [this document](https://developer.fedoraproject.org/tech/languages/go/go-installation.html) to install and set up Go language.
+You may install the Go programming language. In Fedora, you can check [this document](https://developer.fedoraproject.org/tech/languages/go/go-installation.html) to install and set up Go language.
 
 You need to run Mouseless as a daemon (service) process. I am installing and running Mouseless by user privileges because it's safer as Mouseless overrides the key bindings.
 
@@ -63,37 +85,27 @@ You can check the help.
 $ mouseless --help
 ```
 
-As the default config file path is [`~/.config/mouseless/config.yaml`](https://github.com/jbensmann/mouseless/blob/49c5db9d13f5c4c44a108504dd6213ea8815291e/main.go#L21), if you create the file on the file path, you can run `mouseless` without `--config` option.
+As the default config file path is `~/.config/mouseless/config.yaml` according to [this code](https://github.com/jbensmann/mouseless/blob/49c5db9d13f5c4c44a108504dd6213ea8815291e/main.go#L21), if you create the file on the file path, you can run `mouseless` without `--config` option.
 
-When you are not confident about your config file, you can customize the config file by your editor.
+During customizing your config file, 
+
+You can edit the config file with your editor on one terminal.
 
 ```
 $ vi ~/.config/mouseless/config.yaml
 ```
 
-Then you can open another terminal, and run the following command to verify the config file.
+Then you can open another terminal, and run the following command to verify the config file. And you can type Ctrl+C to stop the process.
 
 ```
 $ mouseless --debug
 ```
 
-After verifying the config file, you can run Mouseless as a Systemd user service. Check the Mouseless README above.
-
-You can see the `example.yaml` and my `config.yaml` [here](https://github.com/junaruga/framework-laptop-config/tree/main/home/.config/mouseless).
-
-When thinking about how to minimize moving fingers for the best comfortability and effectiveness, I am trying to use only the following 33 or 34 keys on the keyboard with my `config.yaml`. There are 34 keys keyboards such as [Ferris Sweep](https://github.com/qmk/qmk_firmware/tree/master/keyboards/ferris/sweep).
-
-```
-q w e r t     y u i o p
-a s d f g     h j k l ;
-z x c v b     n m , . /
-    lalt space ralt
-```
-
+After verifying the config file, you can run Mouseless as a Systemd user service. Check the Mouseless `README.md` above.
 
 #### Let's start by running the example.
 
-First, you can learn how to customize by running the `example.yaml` without using Systemd. Don't worry. It's a small file which don't affect your current keyboard layout.
+First, you can try, and learn how to customize by running the `example.yaml` without using Systemd first. Don't worry. It's a small config file that doesn't affect your current keyboard layout much.
 
 ```
 $ mouseless --config ~/.config/mouseless/example.yaml --debug
@@ -135,3 +147,7 @@ You can also type ctrl when holding z or slash keys.
 As a tip of the setting, the setting syntax `a_key: tap-hold-next-release a_key ; something ; 0` is the most effective and safe to avoid typing unintentional keys in the case of holding a key.
 
 The `tap-hold-next-release space ; toggle-layer control ; 0` will type backspace when typing `space down, h down, h up, space up`, but will type `space + h` when typing `space down, h down, space up, h up`. And when holding space with `space down, space up` for a long time, still just type space.
+
+## Conclusion
+
+So, that's all. I hope you enjoy it.
