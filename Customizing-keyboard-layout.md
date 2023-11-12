@@ -10,7 +10,7 @@ The content is with [Sway window manager](https://github.com/swaywm/sway) as a b
 
 As you may know, [Sway](https://github.com/swaywm/sway) is a Wayland-based tiling window manager.
 
-Here is [the part of keyboard customizing](https://github.com/junaruga/framework-laptop-config/blob/1d81f38b80bd1f019478494098ee01b6be8f56bf/home/.config/sway/config#L77-L83). I only manage the customizing by `custom:basic`. The config file is [here](https://github.com/junaruga/framework-laptop-config/blob/1d81f38b80bd1f019478494098ee01b6be8f56bf/home/.config/xkb/symbols/custom#L1-L18).
+Here is [the part of keyboard customizing](https://github.com/junaruga/framework-laptop-config/blob/1d81f38b80bd1f019478494098ee01b6be8f56bf/home/.config/sway/config#L77-L83) in Sway config file. I customize the keyboard layout only by `xkb_options "custom:basic"` because of the easiness and visibility. The xkb custom config file is [here](https://github.com/junaruga/framework-laptop-config/blob/1d81f38b80bd1f019478494098ee01b6be8f56bf/home/.config/xkb/symbols/custom#L1-L18).
 
 You may find how to write by checking `man 5 sway-input`, [sway wiki keyboard layout](https://github.com/swaywm/sway/wiki#keyboard-layout), or the `/usr/share/X11/xkb/symbols/*` files. My best setting to make me happy and comfortable is the following setting because the windows (super) key I often use on Sway is more accessible.
 
