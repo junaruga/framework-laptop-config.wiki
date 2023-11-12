@@ -16,7 +16,7 @@ The content is with [Sway window manager](https://github.com/swaywm/sway) as a b
 
 The idea is
 1. As a basic use case, use full keys comfortably on Framework Laptop 13. You can imagine it just by configuring the Sway input configuration.
-2. As an advanced use case, try to use only the following 33 keys.
+2. As an advanced use case, try to use only the following **33 keys**.
 
 When thinking about how to minimize moving fingers for the best accessibility, comfortability, and effectiveness, I am trying to use only the following 33 keys on the keyboard on my Framework Laptop 13. There are 34 keys layout such as [Ferris Sweep](https://github.com/qmk/qmk_firmware/tree/master/keyboards/ferris/sweep), 32, 30 keys layout such as [this](https://github.com/AlaaSaadAbdo/battoota#split), 18 keys layout such as [Nine Keyboard](https://github.com/bsag/nine-nano). So, only using 33 keys is realistic.
 
@@ -38,14 +38,14 @@ As you may know, [Sway](https://github.com/swaywm/sway) is a Wayland-based tilin
 
 Here is [the part of keyboard customizing](https://github.com/junaruga/framework-laptop-config/blob/1d81f38b80bd1f019478494098ee01b6be8f56bf/home/.config/sway/config#L77-L83) in Sway config file. I customize the keyboard layout only by `xkb_options "custom:basic"` because of the easiness and visibility. The xkb custom config file is [here](https://github.com/junaruga/framework-laptop-config/blob/1d81f38b80bd1f019478494098ee01b6be8f56bf/home/.config/xkb/symbols/custom#L1-L18).
 
-You may find how to write by checking `man 5 sway-input`, [sway wiki keyboard layout](https://github.com/swaywm/sway/wiki#keyboard-layout), or the `/usr/share/X11/xkb/symbols/*` files. My best setting to make me happy and comfortable is the following setting because the windows (super) key I often use on Sway is more accessible.
+You may find how to write by checking `man 5 sway-input`, [sway wiki keyboard layout](https://github.com/swaywm/sway/wiki#keyboard-layout), or the `/usr/share/X11/xkb/symbols/*` files. My best setting to make me happy and comfortable is the following setting that is to assign the left alt key as the left super (Windows) key. because I often use the super (Windows) key on Sway.
 
 ```
 # Left Alt as Left Super key.
 key <LALT> { type[Group1] = "ONE_LEVEL", [ Super_L ] };
 ```
 
-You may just set up the `altwin:swap_lalt_lwin` to swap the left windows (super) key with the left Alt key.
+As an alternative way, you may just set up the `altwin:swap_lalt_lwin` to swap the left super (windows) key with the left alt key.
 
 ```
 xkb_options "altwin:swap_lalt_lwin,custom:basic"
