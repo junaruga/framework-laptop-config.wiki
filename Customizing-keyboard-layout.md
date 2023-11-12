@@ -22,7 +22,7 @@ key <LALT> { type[Group1] = "ONE_LEVEL", [ Super_L ] };
 You may just set up the `altwin:swap_lalt_lwin` to swap the left windows (super) key with the left Alt key.
 
 ```
-xkb_options "altwin:swap_lalt_lwin:custom:basic"
+xkb_options "altwin:swap_lalt_lwin,custom:basic"
 ```
 
 ## Mouseless
