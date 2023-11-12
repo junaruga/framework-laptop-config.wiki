@@ -33,8 +33,8 @@ As you may know, [Sway](https://github.com/swaywm/sway) is a Wayland-based tilin
 
 * [~/.config/sway/config](https://github.com/junaruga/framework-laptop-config/blob/6376b1c3e58b5478b68c371d21c2b882302e3332/home/.config/sway/config): sway config (common)
 * [~/.config/sway/confid.d/00-framwork](https://github.com/junaruga/framework-laptop-config/blob/6376b1c3e58b5478b68c371d21c2b882302e3332/home/.config/sway/config.d/00-framework): sway config (Framework Laptop 13 specific)
-* [~/.config/xkb/rules/evdev](https://github.com/junaruga/framework-laptop-config/blob/1d81f38b80bd1f019478494098ee01b6be8f56bf/home/.config/xkb/rules/evdev): The keyboard input configuration called in Sway config.
-* [~/.config/xkb/symbols/custom](https://github.com/junaruga/framework-laptop-config/blob/1d81f38b80bd1f019478494098ee01b6be8f56bf/home/.config/xkb/symbols/custom): The keyboard input configuration called in Sway config.
+* [~/.config/xkb/rules/evdev](https://github.com/junaruga/framework-laptop-config/blob/1d81f38b80bd1f019478494098ee01b6be8f56bf/home/.config/xkb/rules/evdev): A keyboard input configuration called in Sway config.
+* [~/.config/xkb/symbols/custom](https://github.com/junaruga/framework-laptop-config/blob/1d81f38b80bd1f019478494098ee01b6be8f56bf/home/.config/xkb/symbols/custom): A keyboard input configuration for key bindings called in Sway config.
 
 ### Customizing keyboard layout
 
