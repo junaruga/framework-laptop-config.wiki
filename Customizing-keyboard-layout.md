@@ -4,7 +4,7 @@ Customizing the keyboard layout by changing key bindings is very fun. I hope thi
 
 I enjoyed the keyboard layout customizing by [ZSA's Moonlander](https://www.zsa.io/moonlander). Moonlander and ZSA's keyboards provide keyboard layout customization by [QMK](https://docs.qmk.fm/) at the firmware level.
 Initially, I was using the full keys on Moonlander. Then I started to reduce the unused keys. 
-And here is [my 34 keys keyboard layout on Moonlander](https://configure.zsa.io/moonlander/layouts/qYJo5/latest/0). I am not actively using Moonlander now.
+And here is [my 34 keys keyboard layout on Moonlander](https://configure.zsa.io/moonlander/layouts/qYJo5/latest/0). Note I am not actively using Moonlander now.
 
 Framework Laptop 16 supporting QMK has not been shipped yet, and Framework Laptop 13 doesn't support QMK. However, I also enjoyed the keyboard layout customization at the software level on Framework Laptop 13. My favorite keyboard layout was affected by my experience in Moonlander.
 
