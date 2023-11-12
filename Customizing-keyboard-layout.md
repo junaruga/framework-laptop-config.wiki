@@ -41,6 +41,19 @@ As you may know, [Sway](https://github.com/swaywm/sway) is a Wayland-based tilin
 
 Here is [the part of my keyboard customizing](https://github.com/junaruga/framework-laptop-config/blob/ca39d38ab619946cf73c95c1943034b3f4307e27/home/.config/sway/config#L77-L83) in Sway config file. I customize the keyboard layout only by `xkb_options "custom:basic"` because of the easiness and visibility. The xkb custom config file is [here](https://github.com/junaruga/framework-laptop-config/blob/ca39d38ab619946cf73c95c1943034b3f4307e27/home/.config/xkb/symbols/custom).
 
+~/.config/sway/config
+```
+...
+input type:keyboard {
+    xkb_layout us
+    # See the following xkb config files.
+    # ~/.config/xkb/rules/evdev
+    # ~/.config/xkb/symbols/custom
+    xkb_options "custom:basic"
+}
+...
+```
+
 You may find how to write by checking `man 5 sway-input`, [sway wiki keyboard layout](https://github.com/swaywm/sway/wiki#keyboard-layout), or the `/usr/share/X11/xkb/symbols/*` files. My best setting to make me happy and comfortable is the following setting that is to assign the left alt key as the left super (Windows) key. because I often use the super (Windows) key on Sway.
 
 ```
