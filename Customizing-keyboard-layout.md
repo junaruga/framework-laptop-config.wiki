@@ -32,14 +32,14 @@ z x c v b     n m , . /
 
 As you may know, [Sway](https://github.com/swaywm/sway) is a Wayland-based tiling window manager. Here I will explain how to customize the keyboard layout by the input configuration, and sway's mode (keyboard layer) in your sway config file.
 
-* [~/.config/sway/config](https://github.com/junaruga/framework-laptop-config/blob/ca39d38ab619946cf73c95c1943034b3f4307e27/home/.config/sway/config): sway config (common)
-* [~/.config/sway/confid.d/00-framwork](https://github.com/junaruga/framework-laptop-config/blob/ca39d38ab619946cf73c95c1943034b3f4307e27/home/.config/sway/config.d/00-framework): sway config (Framework Laptop 13 specific)
-* [~/.config/xkb/rules/evdev](https://github.com/junaruga/framework-laptop-config/blob/ca39d38ab619946cf73c95c1943034b3f4307e27/home/.config/xkb/rules/evdev): A keyboard input configuration called in Sway config.
-* [~/.config/xkb/symbols/custom](https://github.com/junaruga/framework-laptop-config/blob/ca39d38ab619946cf73c95c1943034b3f4307e27/home/.config/xkb/symbols/custom): A keyboard input configuration for key bindings called in Sway config.
+* [~/.config/sway/config](c): sway config (common)
+* [~/.config/sway/confid.d/00-framwork](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/sway/config.d/00-framework): sway config (Framework Laptop 13 specific)
+* [~/.config/xkb/rules/evdev](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/xkb/rules/evdev): A keyboard input configuration called in Sway config.
+* [~/.config/xkb/symbols/custom](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/xkb/symbols/custom): A keyboard input configuration for key bindings called in Sway config.
 
 ### Customizing keyboard layout
 
-Here is [the part of my keyboard customizing](https://github.com/junaruga/framework-laptop-config/blob/ca39d38ab619946cf73c95c1943034b3f4307e27/home/.config/sway/config#L77-L83) in Sway config file. I customize the keyboard layout only by `xkb_options "custom:basic"` because of the easiness and visibility. The xkb custom config file is [here](https://github.com/junaruga/framework-laptop-config/blob/ca39d38ab619946cf73c95c1943034b3f4307e27/home/.config/xkb/symbols/custom).
+Below is the part of my keyboard customizing in Sway config file. I customize the keyboard layout only by `xkb_options "custom:basic"` because of the easiness and visibility. The xkb custom config file is [here](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/xkb/symbols/custom).
 
 ~/.config/sway/config
 ```
@@ -80,7 +80,7 @@ Sway has a keyboard layout layer called "mode". My config file has "default", "r
 
 [Mouseless](https://github.com/jbensmann/mouseless) emulates the mouse or touchpad experience by the keyboard. It also has a feature to customize the keyboard layout with keyboard layers and key bindings. In my experience, the mouse emulation is smooth like QMK's mouse emulation.
 
-* [~/.config/mouseless/example.yaml](https://github.com/junaruga/framework-laptop-config/blob/ca39d38ab619946cf73c95c1943034b3f4307e27/home/.config/mouseless/example.yaml): An example config file that may be good for you to try at first.
+* [~/.config/mouseless/example.yaml](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/mouseless/example.yaml): An example config file that may be good for you to try at first.
 * [~/.config/mouseless/config.yaml](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/mouseless/config.yaml): The config file which I am using.
 
 ### How to install
