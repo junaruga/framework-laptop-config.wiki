@@ -32,7 +32,7 @@ z x c v b     n m , . /
 
 As you may know, [Sway](https://github.com/swaywm/sway) is a Wayland-based tiling window manager. Here I will explain how to customize the keyboard layout by the input configuration, and sway's mode (keyboard layer) in your sway config file.
 
-* [~/.config/sway/config](c): sway config (common)
+* [~/.config/sway/config](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/sway/config): sway config (common)
 * [~/.config/sway/confid.d/00-framwork](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/sway/config.d/00-framework): sway config (Framework Laptop 13 specific)
 * [~/.config/xkb/rules/evdev](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/xkb/rules/evdev): A keyboard input configuration called in Sway config.
 * [~/.config/xkb/symbols/custom](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/xkb/symbols/custom): A keyboard input configuration for key bindings called in Sway config.
