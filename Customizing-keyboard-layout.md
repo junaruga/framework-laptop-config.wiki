@@ -164,6 +164,21 @@ As a tip of the setting, the setting syntax `a_key: tap-hold-next-release a_key 
 
 The `tap-hold-next-release space ; toggle-layer control ; 0` will type backspace when typing `space down, h down, h up, space up`, but will type `space + h` when typing `space down, h down, space up, h up`. And when holding space with `space down, space up` for a long time, still just type space.
 
+#### My mouseless config file.
+
+I would explain my mouseless config, `~/.config/mouseless/config.yaml` based on the content of the file on the commit `b42c26883bb69b0661f4d93d6ed8a2cab688ad9c` on this repository. It's possible to use only the 33 keys explained above with this config file.
+
+The config has the following keyboard layers.
+
+* base: The default keyboard layer.
+* control: The layer to access by holding the space key. The enter, backspace, tab, escape keys + the keys to move to another layer. For example, holding space + k changes the current layer to the mouse layer.
+* mouse: The layer to use the mouse emulation + shortcuts for the Firefox browser.
+* nav: The layer to do something arrow keys.
+* symbol: The layer to type symbol and number keys.
+* symbol-shift: The layer to type symbol and number keys by holding shift on the symbol layer.
+
+I can change the keyboard layer by holding the space key + typing something on the base layer. I can go back to the base layer by typing the left alt key in other layers.
+
 ## Conclusion
 
 The customizing keyboard layout is still very fun at the software level.
