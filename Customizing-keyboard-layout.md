@@ -14,10 +14,10 @@ The content is with [Sway window manager](https://github.com/swaywm/sway) as a b
 
 ## My idea for the keyboard layout on Framework Laptop 13
 
-The idea is a keyboard layout filling the following 2 requirements.
+The idea is a keyboard layout filling the following 2 requirements. It's possible to fill the requirements by using the following Sway or Mouseless configuration files explained in a later section.
 
-1. Being comfortable when using the full keys on Framework Laptop 13. It's possible by the Sway configuration.
-2. Being comfortable when using only the following **33 keys**. It's possible by Mouseless.
+1. Being comfortable when using the full keys on Framework Laptop 13.
+2. Being comfortable when using only the following **33 keys**.
 
 When thinking about how to minimize moving fingers for the best accessibility, comfortability, and effectiveness, I am trying to use only the following 33 keys on the keyboard on my Framework Laptop 13. There are 34 keys layout such as [Ferris Sweep](https://github.com/davidphilipbarr/Sweep), 32, 30 keys layout such as [this](https://github.com/AlaaSaadAbdo/battoota#split), 18 keys layout such as [Nine Keyboard](https://github.com/bsag/nine-nano). So, only using 33 keys is realistic.
 
