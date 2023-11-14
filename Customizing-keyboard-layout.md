@@ -119,7 +119,7 @@ $ mouseless --debug
 
 After verifying the config file, you can run Mouseless as a Systemd user service. Check the Mouseless `README.md` above.
 
-#### Let's start by running the example.
+#### Let's start by running the example
 
 First, you can try, and learn how to customize by running the `example.yaml` without using Systemd first. Don't worry. It's a small config file that doesn't affect your current keyboard layout much.
 
@@ -164,7 +164,7 @@ As a tip of the setting, the setting syntax `a_key: tap-hold-next-release a_key 
 
 The `tap-hold-next-release space ; toggle-layer control ; 0` will type backspace when typing `space down, h down, h up, space up`, but will type `space + h` when typing `space down, h down, space up, h up`. And when holding space with `space down, space up` for a long time, still just type space.
 
-#### My mouseless config file.
+#### My mouseless config file
 
 I would explain my mouseless config, `~/.config/mouseless/config.yaml` based on the content of the file on the commit `b42c26883bb69b0661f4d93d6ed8a2cab688ad9c` on this repository. It's possible to use only the 33 keys explained above with this config file.
 
