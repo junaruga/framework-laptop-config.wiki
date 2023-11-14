@@ -156,7 +156,7 @@ The file is small, but it includes the key points to set up the file, and my fav
 
 The first layer "base" means the based keyboard layer.
 
-The space key is one of the most accessible keys. The setting is to use the space key as a modifier. By only holding the space key, you can access the "control" layer. So, You can type backspace by holding the space key and tapping the "h" key. You can type enter by holding the space key and tapping the "j" key.
+The space key is one of the most accessible keys. The setting is to use the space key as a modifier. By only holding the space key, you can access the "control" layer. So, you can type backspace by holding the space key and tapping the "h" key. You can type enter by holding the space key and tapping the "j" key.
 
 You can also type ctrl when holding z or slash keys.
 
@@ -172,4 +172,4 @@ My favorite key bindings are
 * Use the left alt key as the left super (windows) key by Sway input configuration.
 * Use the space key as a modifier key on holding by Mouseless.
 
-So, that's all. I hope you enjoy it.
+That's all. I hope you enjoy it.
