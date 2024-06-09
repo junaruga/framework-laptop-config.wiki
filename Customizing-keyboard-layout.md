@@ -56,6 +56,7 @@ input type:keyboard {
 
 You may find how to write by checking `man 5 sway-input`, [sway wiki keyboard layout](https://github.com/swaywm/sway/wiki#keyboard-layout), or the `/usr/share/X11/xkb/symbols/*` files. My best setting to make me happy and comfortable is the following setting that is to assign the left alt key as the left super (Windows) key. because I often use the super (Windows) key on Sway.
 
+~/.config/xkb/symbols/custom
 ```
 # Left Alt as Left Super key.
 key <LALT> { type[Group1] = "ONE_LEVEL", [ Super_L ] };
@@ -63,6 +64,7 @@ key <LALT> { type[Group1] = "ONE_LEVEL", [ Super_L ] };
 
 As an alternative way, you may just set up the `altwin:swap_lalt_lwin` to swap the left super (windows) key with the left alt key.
 
+~/.config/sway/config
 ```
 xkb_options "altwin:swap_lalt_lwin,custom:basic"
 ```
