@@ -1,0 +1,95 @@
+This article is to share how to set up software to use the tablet mode on Sway on Fedora Linux on the Framework Laptop 12. I am using Fedora Linux 42 right now.
+
+First, please check the following 2 screenshots on Sway. The first screenshot is in landscape mode, and the second screenshot is in portrait mode. And the screenshots have a virtual keyboard.
+
+* [Laptop 12 Landscape screenshot with wvkbd](https://github.com/junaruga/framework-laptop-config/tree/main/image/screenshot_laptop_12_wvkbd_landscape.png)
+* [Laptop 12 Portrait screenshot with wvkbd](https://github.com/junaruga/framework-laptop-config/tree/main/image/screenshot_laptop_12_wvkbd_landscape.png)
+
+In the tablet mode, we need the following features:
+
+* Auto-rotating display
+* Controlling window operations such as launching applications, closing windows, and toggling the virtual keyboard on Sway
+* Virtual keyboard
+
+I would explain how to set up to enable the features below.
+
+## Install Sway
+
+Install the following RPMs.
+
+```
+$ sudo dnf install \
+  sway \
+  waybar \
+  network-manager-applet \
+  blueman \
+  bemenu \
+  brightnessctl
+```
+
+## Auto-rotating display
+
+Executing the script [`~/.config/sway/script/auto_rotate_display.sh`](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/sway/script/auto_rotate_display.sh) in the user-defined sway config `.config/sway/config.d/00-framework-laptop-12`. 
+
+https://github.com/junaruga/framework-laptop-config/blob/b360014313aad7de9c3e76e13901d907e8be7db4/home/.config/sway/config.d/00-framework-laptop-12#L7
+
+I referred to [the document ArchWiki - Tablet PC - Automatic Rotation - With Sway](https://wiki.archlinux.org/title/Tablet_PC#With_Sway) for the `auto_rotate_display.sh`. After setting, you need to log out and log in to Sway.
+
+## Controlling window operations
+
+I am using [Waybar](https://github.com/Alexays/Waybar) as a menu bar on Sway. The config files are [here](https://github.com/junaruga/framework-laptop-config/tree/main/home/.config/waybar). You need to edit the `.config/waybar/config` and `.config/waybar/style.css`.
+
+The related parts of the `config` file are below. I am using the custom module feature on Waybar. The document is [here](https://github.com/Alexays/Waybar/wiki/Module:-Custom).
+
+https://github.com/junaruga/framework-laptop-config/blob/e77e7fb58f6ef271bf50a4e08ad7cc49783d52a0/home/.config/waybar/config#L14
+
+https://github.com/junaruga/framework-laptop-config/blob/e77e7fb58f6ef271bf50a4e08ad7cc49783d52a0/home/.config/waybar/config#L100-L111
+
+`.config/waybar/config`
+```
+    "custom/menu": {
+        "format": "Apps",
+        "on-click": "~/.config/sway/script/toggle_bemenu.sh",
+    },
+    "custom/close_window": {
+        "format": "Close",
+        "on-click": "~/.config/sway/script/close_window.sh",
+    },
+    "custom/virtual_keyboard": {
+        "format": "Virt Kbd",
+        "on-click": "~/script/toggle_virtual_keyboard.sh",
+    }
+```
+
+In the `style.css`, please check the parts of the `#custom-menu`, `#custom-virtual_keyboard`, and `#custom-close_window` CSS classes.
+
+* When clicking "Apps", the system executes [`~/.config/sway/script/toggle_bemenu.sh`](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/sway/script/toggle_bemenu.sh) to toggle a menu to launch applications.
+* When clicking "Close", the system executes [`~/.config/sway/script/close_window.sh`](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/sway/script/close_window.sh) to close the current focusing window.
+* When clicking "Virt Kbd", the system executes [`~/script/toggle_virtual_keyboard.sh`](https://github.com/junaruga/framework-laptop-config/blob/main/home/script/toggle_virtual_keyboard.sh) to toggle virtual keyboard.
+
+## Virtual keyboard
+
+I am using [wvkbd](https://git.sr.ht/~proycon/wvkbd) [GitHub](https://github.com/jjsullivan5196/wvkbd.git).
+
+Install the dependencies.
+
+```
+$ sudo dnf install \
+  cairo-devel \
+  pango-devel \
+  wayland-devel \
+  libxkbcommon-devel \
+  scdoc
+```
+
+How to install the wvkbd. In my case, I copied the binary into the `~/bin/` directory.
+
+```
+$ git clone https://github.com/jjsullivan5196/wvkbd.git
+
+$ cd wvkbd
+
+$ make
+
+$ cp -p wvkbd-mobintl ~/bin/
+```
