@@ -8,8 +8,8 @@ First, please check the following 2 screenshots on Sway. The first screenshot is
 In the tablet mode, we need the following features:
 
 * Auto-rotating display
-* Controlling window operations such as launching applications, closing windows, and toggling the virtual keyboard on Sway
 * Virtual keyboard
+* Controlling window operations such as launching applications, closing windows, and toggling the virtual keyboard on Sway
 
 I would explain how to set up to enable the features below.
 
@@ -34,6 +34,33 @@ Executing the script [`~/.config/sway/script/auto_rotate_display.sh`](https://gi
 https://github.com/junaruga/framework-laptop-config/blob/b360014313aad7de9c3e76e13901d907e8be7db4/home/.config/sway/config.d/00-framework-laptop-12#L7
 
 I referred to [the document ArchWiki - Tablet PC - Automatic Rotation - With Sway](https://wiki.archlinux.org/title/Tablet_PC#With_Sway) for the `auto_rotate_display.sh`. After setting, you need to log out and log in to Sway.
+
+## Virtual keyboard
+
+I am using [wvkbd](https://git.sr.ht/~proycon/wvkbd) [GitHub](https://github.com/jjsullivan5196/wvkbd.git).
+
+Install the dependencies.
+
+```
+$ sudo dnf install \
+  cairo-devel \
+  pango-devel \
+  wayland-devel \
+  libxkbcommon-devel \
+  scdoc
+```
+
+How to install the wvkbd. In my case, I copied the binary into the `~/bin/` directory.
+
+```
+$ git clone https://github.com/jjsullivan5196/wvkbd.git
+
+$ cd wvkbd
+
+$ make
+
+$ cp -p wvkbd-mobintl ~/bin/
+```
 
 ## Controlling window operations
 
@@ -66,30 +93,3 @@ In the `style.css`, please check the parts of the `#custom-menu`, `#custom-virtu
 * When clicking "Apps", the system executes [`~/.config/sway/script/toggle_bemenu.sh`](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/sway/script/toggle_bemenu.sh) to toggle a menu to launch applications.
 * When clicking "Close", the system executes [`~/.config/sway/script/close_window.sh`](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/sway/script/close_window.sh) to close the current focusing window.
 * When clicking "Virt Kbd", the system executes [`~/script/toggle_virtual_keyboard.sh`](https://github.com/junaruga/framework-laptop-config/blob/main/home/script/toggle_virtual_keyboard.sh) to toggle virtual keyboard.
-
-## Virtual keyboard
-
-I am using [wvkbd](https://git.sr.ht/~proycon/wvkbd) [GitHub](https://github.com/jjsullivan5196/wvkbd.git).
-
-Install the dependencies.
-
-```
-$ sudo dnf install \
-  cairo-devel \
-  pango-devel \
-  wayland-devel \
-  libxkbcommon-devel \
-  scdoc
-```
-
-How to install the wvkbd. In my case, I copied the binary into the `~/bin/` directory.
-
-```
-$ git clone https://github.com/jjsullivan5196/wvkbd.git
-
-$ cd wvkbd
-
-$ make
-
-$ cp -p wvkbd-mobintl ~/bin/
-```
