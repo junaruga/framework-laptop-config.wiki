@@ -3,7 +3,7 @@ This article is to share how to set up software to use the tablet mode on Sway o
 First, please check the following 2 screenshots on Sway. The first screenshot is in landscape mode, and the second screenshot is in portrait mode. And the screenshots have a virtual keyboard.
 
 * [Laptop 12 Landscape screenshot with wvkbd](https://github.com/junaruga/framework-laptop-config/tree/main/image/screenshot_laptop_12_wvkbd_landscape.png)
-* [Laptop 12 Portrait screenshot with wvkbd](https://github.com/junaruga/framework-laptop-config/tree/main/image/screenshot_laptop_12_wvkbd_landscape.png)
+* [Laptop 12 Portrait screenshot with wvkbd](https://github.com/junaruga/framework-laptop-config/blob/main/image/screenshot_laptop_12_wvkbd_portrait.png)
 
 In the tablet mode, we need the following features:
 
