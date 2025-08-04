@@ -35,6 +35,12 @@ https://github.com/junaruga/framework-laptop-config/blob/cbdb3dcd604b388cab26e22
 
 I referred to [the document ArchWiki - Tablet PC - Automatic Rotation - With Sway](https://wiki.archlinux.org/title/Tablet_PC#With_Sway) for the `auto_rotate_display.sh`. After setting, you need to log out and log in to Sway.
 
+You need to install the following dependencies to run the `auto_rotate_display.sh`.
+
+```
+$ sudo dnf install mawk
+```
+
 ## Virtual keyboard
 
 I am using [wvkbd](https://git.sr.ht/~proycon/wvkbd) [GitHub](https://github.com/jjsullivan5196/wvkbd.git).
