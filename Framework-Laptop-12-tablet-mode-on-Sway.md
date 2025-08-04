@@ -31,7 +31,7 @@ $ sudo dnf install \
 
 Executing the script [`~/.config/sway/script/auto_rotate_display.sh`](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/sway/script/auto_rotate_display.sh) in the user-defined sway config `.config/sway/config.d/00-framework-laptop-12`. 
 
-https://github.com/junaruga/framework-laptop-config/blob/b360014313aad7de9c3e76e13901d907e8be7db4/home/.config/sway/config.d/00-framework-laptop-12#L7
+https://github.com/junaruga/framework-laptop-config/blob/cbdb3dcd604b388cab26e22b2471d9187592cd00/home/.config/sway/config.d/00-framework-laptop-12#L9
 
 I referred to [the document ArchWiki - Tablet PC - Automatic Rotation - With Sway](https://wiki.archlinux.org/title/Tablet_PC#With_Sway) for the `auto_rotate_display.sh`. After setting, you need to log out and log in to Sway.
 
@@ -68,9 +68,9 @@ I am using [Waybar](https://github.com/Alexays/Waybar) as a menu bar on Sway. Th
 
 The related parts of the `config` file are below. I am using the custom module feature on Waybar. The document is [here](https://github.com/Alexays/Waybar/wiki/Module:-Custom).
 
-https://github.com/junaruga/framework-laptop-config/blob/e77e7fb58f6ef271bf50a4e08ad7cc49783d52a0/home/.config/waybar/config#L14
+https://github.com/junaruga/framework-laptop-config/blob/cbdb3dcd604b388cab26e22b2471d9187592cd00/home/.config/waybar/config#L14
 
-https://github.com/junaruga/framework-laptop-config/blob/e77e7fb58f6ef271bf50a4e08ad7cc49783d52a0/home/.config/waybar/config#L100-L111
+https://github.com/junaruga/framework-laptop-config/blob/cbdb3dcd604b388cab26e22b2471d9187592cd00/home/.config/waybar/config#L100-L111
 
 `.config/waybar/config`
 ```
