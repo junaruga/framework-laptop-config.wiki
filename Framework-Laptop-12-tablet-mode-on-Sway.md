@@ -63,9 +63,9 @@ $ git clone https://github.com/jjsullivan5196/wvkbd.git
 
 $ cd wvkbd
 
-$ make
+$ make LAYOUT=deskintl
 
-$ cp -p wvkbd-mobintl ~/bin/
+$ cp -p wvkbd-deskintl ~/bin/
 ```
 
 ## Controlling window operations
