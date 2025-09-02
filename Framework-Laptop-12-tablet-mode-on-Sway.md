@@ -101,3 +101,24 @@ In the `style.css`, please check the parts of the `#custom-menu`, `#custom-virtu
 * When clicking "Apps", the system executes [`~/.config/sway/script/toggle_bemenu.sh`](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/sway/script/toggle_bemenu.sh) to toggle a menu to launch applications.
 * When clicking "Close", the system executes [`~/.config/sway/script/close_window.sh`](https://github.com/junaruga/framework-laptop-config/blob/main/home/.config/sway/script/close_window.sh) to close the current focusing window.
 * When clicking "Virt Kbd", the system executes [`~/script/toggle_virtual_keyboard.sh`](https://github.com/junaruga/framework-laptop-config/blob/main/home/script/toggle_virtual_keyboard.sh) to toggle virtual keyboard.
+
+## Screenlock with virtual keyboard
+
+This is discussed on the following thread on the Framework forum. Maybe we can use gtklock and sway-lock-mobile.
+
+https://community.frame.work/t/what-desktop-environment-are-you-using-with-your-fw12/74517/14
+
+## Gestures on touchscreen
+
+Sway doesn't support gestures on the touchscreen. See https://github.com/swaywm/sway/issues/7847 and https://github.com/swaywm/sway/issues/1904. A gesture app [lisgd](https://git.sr.ht/~mil/lisgd) may work.
+
+For example, the following config with the 3-finger swipe up/down directions on sway config only works for the touchpad, and doesn't work for the touchscreen.
+
+```
+# Gesture to show/hide the virtual keyboard wvkvd.
+# This setting is only for touchpad. The touchscreen is not supported.
+# https://github.com/swaywm/sway/issues/1904
+bindgesture swipe:3:up exec ~/script/control_wvkbd.sh SIGUSR2
+bindgesture swipe:3:down exec ~/script/control_wvkbd.sh SIGUSR1
+```
+
