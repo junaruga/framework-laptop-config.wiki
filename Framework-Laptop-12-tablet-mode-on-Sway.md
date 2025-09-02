@@ -56,7 +56,7 @@ $ sudo dnf install \
   scdoc
 ```
 
-How to install the wvkbd. In my case, I copied the binary into the `~/bin/` directory.
+Below is how to install the wvkbd with the desktop international layout. In my case, I copied the binary into the `~/bin/` directory.
 
 ```
 $ git clone https://github.com/jjsullivan5196/wvkbd.git
@@ -67,6 +67,8 @@ $ make LAYOUT=deskintl
 
 $ cp -p wvkbd-deskintl ~/bin/
 ```
+
+I am actually using wvkbd with my customized split keyboard layout. You can check https://github.com/junaruga/wvkbd-contrib to understand how to do it.
 
 ## Controlling window operations
 
