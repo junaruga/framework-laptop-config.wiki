@@ -147,8 +147,26 @@ $ make
 $ cp -p lisgd ~/bin/
 ```
 
-Run the lisgd.
+### Test
+
+Run the lisgd, and test it.
 
 ```
 $ lisgd
 ```
+
+Stop it after testing.
+
+```
+$ pkill lisgd
+```
+
+I am adding the following config to my sway config.
+
+```
+# Run the gesture daemon lisgd.
+exec ~/bin/lisgd &
+```
+
+
+
