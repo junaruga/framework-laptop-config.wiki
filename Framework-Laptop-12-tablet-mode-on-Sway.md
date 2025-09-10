@@ -169,6 +169,8 @@ $ pkill lisgd
 
 I am adding the following config to my sway config.
 
+https://github.com/junaruga/framework-laptop-config/blob/7bf2b801612654aa0d331929fc362be4389ab7d7/home/.config/sway/config.d/00-framework-laptop-12#L8-L9
+
 ```
 # Run the gesture daemon lisgd.
 exec ~/bin/lisgd &
