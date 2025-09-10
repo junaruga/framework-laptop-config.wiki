@@ -161,6 +161,8 @@ Stop it after testing.
 $ pkill lisgd
 ```
 
+### Sway config
+
 I am adding the following config to my sway config.
 
 ```
