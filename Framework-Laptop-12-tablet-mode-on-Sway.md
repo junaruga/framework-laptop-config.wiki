@@ -110,7 +110,7 @@ https://community.frame.work/t/what-desktop-environment-are-you-using-with-your-
 
 ## Gestures on touchscreen
 
-Sway doesn't support gestures on the touchscreen. See https://github.com/swaywm/sway/issues/7847 and https://github.com/swaywm/sway/issues/1904. A gesture app [lisgd](https://git.sr.ht/~mil/lisgd) may work.
+Sway doesn't support gestures on the touchscreen. See https://github.com/swaywm/sway/issues/7847 and https://github.com/swaywm/sway/issues/1904.
 
 For example, the following config with the 3-finger swipe up/down directions on sway config only works for the touchpad, and doesn't work for the touchscreen.
 
@@ -122,3 +122,33 @@ bindgesture swipe:3:up exec ~/script/control_wvkbd.sh SIGUSR2
 bindgesture swipe:3:down exec ~/script/control_wvkbd.sh SIGUSR1
 ```
 
+Use the gesture app [lisgd](https://git.sr.ht/~mil/lisgd).
+
+### How to install 
+
+```
+$ git clone https://git.sr.ht/~mil/lisgd
+$ cd lisgd
+```
+
+Install the dependencies.
+
+```
+$ sudo dnf install libinput-devel wayland-devel
+```
+
+Download [my config file `config.h`](https://github.com/junaruga/lisgd/blob/wip/fl12-config/config.h
+) to your top directory.
+
+Compile and install the lisgd.
+
+```
+$ make
+$ cp -p lisgd ~/bin/
+```
+
+Run the lisgd.
+
+```
+$ lisgd
+```
