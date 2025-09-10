@@ -140,6 +140,10 @@ $ sudo dnf install libinput-devel wayland-devel
 Download [my config file `config.h`](https://github.com/junaruga/lisgd/blob/wip/fl12-config/config.h
 ) to your top directory.
 
+```
+$ wget https://raw.githubusercontent.com/junaruga/lisgd/refs/heads/wip/fl12-config/config.h
+```
+
 Compile and install the lisgd.
 
 ```
